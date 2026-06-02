@@ -59,7 +59,7 @@ touch $texFileName || {
 	exit 1
 }
 
-pandoc --lua-filter=$scriptHome/pagebreak.lua -H $scriptHome/grffile.tex -f gfm -s -t latex -i "${mdDir}/${mdFileName}" -o "$texFileName" || {
+pandoc --lua-filter=$scriptHome/pagebreak.lua -H $scriptHome/grffile.tex -V geometry:margin=0.5in -V mainfont="DejaVu Serif" -f gfm -s -t latex -i "${mdDir}/${mdFileName}" -o "$texFileName" || {
 	ls -l "$texFileName"
 	echo "Failed to convert $mdFileName to LaTeX"
 	exit 1
@@ -82,8 +82,8 @@ awk '/\\includegraphics/ && !/\\begin{figure}/ {
 		exit 1
 	}
 
-# pdflatex will create the filename based on the .tex file name, and use a .pdf extension
-pdflatex -interaction=nonstopmode -halt-on-error "$texFileName" > /dev/null 2>&1 || {
+# xelatexpdflatex will create the filename based on the .tex file name, and use a .pdf extension
+xelatex -interaction=nonstopmode -halt-on-error "$texFileName" > /dev/null 2>&1 || {
 	echo "err: $? - Failed to create PDF from LaTeX file $texFileName - Error: $(grep -Ei 'latex\s+error' "${texFileName%.tex}.log")"
 	echo "log file: ${texFileName%.tex}.log"
 	exit 1
