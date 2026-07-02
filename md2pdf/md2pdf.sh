@@ -2,9 +2,6 @@
 
 set -ao pipefail
 
-# walk the directories in the AIHC_REPORTS_DIR 
-# convert markdown reports to PDF using pandoc and LaTeX
-
 # where are we?
 scriptHome="$(dirname "$(readlink -f "$0")")"
 
@@ -59,11 +56,21 @@ touch $texFileName || {
 	exit 1
 }
 
-pandoc --lua-filter=$scriptHome/pagebreak.lua -H $scriptHome/grffile.tex -V geometry:margin=0.5in -V mainfont="DejaVu Serif" -f gfm -s -t latex -i "${mdDir}/${mdFileName}" -o "$texFileName" || {
-	ls -l "$texFileName"
-	echo "Failed to convert $mdFileName to LaTeX"
-	exit 1
-}
+pandoc \
+	--listings \
+	--lua-filter=$scriptHome/pagebreak.lua \
+	-H $scriptHome/grffile.tex \
+	-V papersize:letter \
+	-V geometry:"landscape,margin=0.5in" \
+	-V "fontsize=10pt" \
+	-V mainfont="DejaVu Serif" \
+	-f gfm+attributes \
+	-s -t latex \
+	-i "${mdDir}/${mdFileName}" -o "$texFileName"  || {
+		ls -l "$texFileName"
+		echo "Failed to convert $mdFileName to LaTeX"
+		exit 1
+	}
 
 tmpTexFile=$(mktemp ) || {
 	echo "Failed to create temporary file for LaTeX processing."

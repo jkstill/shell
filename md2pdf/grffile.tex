@@ -1,6 +1,14 @@
 
-% This is used in the pandod to LaTeX conversion to allow for file names with multiple dots in them.
-% The grffile package allows for this, and is included in the TeXLive distribution.
-
 \usepackage{grffile}
+\usepackage{listings}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  upquote=true
+}
 
