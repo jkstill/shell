@@ -12,3 +12,12 @@ declare newVar=${!fileVar}
 echo "  file: $file"
 echo "newVar: $newVar"
 
+# declare a variable name dynamically, and assign it a value
+
+varName="dynamicVar"
+string="I am a dynamic variable"
+
+# this syntax required declare
+declare $varName="$string"
+echo "$varName: $dynamicVar"
+
