@@ -18,6 +18,11 @@ logFile=$logDir/self-logging-$(date +%Y-%m-%d_%H-%M-%S).log
 # Redirect stdout ( > ) into a named pipe ( >() ) running "tee"
 # process substitution
 # clear/recreate the logfile
+
+# save old channels
+exec 3>&1
+exec 4>&2
+
 > $logFile
 exec 1> >(tee -ia $logFile)
 exec 2> >(tee -ia $logFile >&2)
@@ -29,13 +34,13 @@ exec 2> >(tee -ia $logFile >&2)
 # if you would like to see the commands
 # set -v
 
-# reset the channels
-exec 1>&1
-exec 2>&1
-
 ls -l /
 
 date
+
+# Restore and close the saved descriptors.
+exec 1>&3 3>&-
+exec 2>&4 4>&-
 
 echo
 echo logFile: $logFile
