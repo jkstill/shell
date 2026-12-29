@@ -40,8 +40,10 @@ SEARCH_OBJ=${SEARCH_OBJ:-'NA'}
 	exit 1
 }
 
-template="/^[0-9*]+.*@TARGET@/ { \$1=new_minute } 1"
+star='"*"'
+template="/^[0-9*]+.*@TARGET@/ { \$1=new_minute; \$2=@STAR@; \$3=@STAR@; \$4=@STAR@; \$5=@STAR@; } 1"
 awkLine="${template//@TARGET@/$SEARCH_OBJ}"
+awkLine="${awkLine//@STAR@/$star}"
 #echo "awkLine: $awkLine"
 
 [[ -w $CRONFILE ]] || {

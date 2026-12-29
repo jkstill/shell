@@ -21,5 +21,5 @@
 # run system updates every Sunday
 # also rebuilds the gemini cli-running image for AIHC
 
-30 * * * * /usr/bin/sudo $HOME/bin/update-podman.sh
+03 * * * * /usr/bin/sudo $HOME/bin/update-podman.sh
 
